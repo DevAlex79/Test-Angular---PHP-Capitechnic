@@ -1,0 +1,30 @@
+<h1>Liste des items</h1>
+
+@if (loading()) {
+  <p class="status">Chargement...</p>
+} @else if (errorMessage()) {
+  <p class="error">{{ errorMessage() }}</p>
+} @else {
+  <ul class="item-list">
+    @for (entry of items(); track entry.id) {
+      <li
+        class="item-row"
+        [class.selected]="selectedEntry()?.id === entry.id"
+        (click)="selectItem(entry)"
+      >
+        <span class="item-id">#{{ entry.id }}</span>
+        <span>{{ entry.item.title }}</span>
+      </li>
+    }
+  </ul>
+}
+
+@if (selectedEntry()) {
+  <div class="detail-panel">
+    <app-item-detail
+      [id]="selectedEntry()!.id"
+      [item]="selectedEntry()!.item"
+      (itemUpdated)="onItemUpdated($event)"
+    />
+  </div>
+}

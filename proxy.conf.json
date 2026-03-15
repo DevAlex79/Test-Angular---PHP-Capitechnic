@@ -1,0 +1,12 @@
+{
+  "/items": {
+    "target": "http://localhost",
+    "pathRewrite": { "^/items": "/capitechnic-test-technique/items" },
+    "secure": false,
+    "changeOrigin": true,
+    "headers": {
+      "Origin": "http://localhost:4200"
+    },
+    "logLevel": "debug"
+  }
+}

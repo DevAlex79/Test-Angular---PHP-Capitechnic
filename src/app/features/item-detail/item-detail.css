@@ -1,0 +1,65 @@
+.detail-card {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 1.25rem;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 0.5rem 1rem;
+  margin-bottom: 1.25rem;
+}
+
+dt {
+  font-weight: 600;
+  color: #555;
+}
+
+dd {
+  color: #333;
+}
+
+dd ul {
+  list-style: disc;
+  padding-left: 1.2rem;
+}
+
+.edit-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+input[type="text"] {
+  flex: 1;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 0.95rem;
+}
+
+button {
+  padding: 0.4rem 1rem;
+  background: #3b6fd4;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+button:disabled {
+  background: #aaa;
+  cursor: not-allowed;
+}
+
+.error {
+  margin-top: 0.5rem;
+  color: #c0392b;
+}
+
+.success {
+  margin-top: 0.5rem;
+  color: #27ae60;
+}

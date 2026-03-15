@@ -1,0 +1,49 @@
+.item-list {
+  list-style: none;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  overflow: hidden;
+  max-width: 480px;
+}
+
+.item-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  cursor: pointer;
+  border-bottom: 1px solid #eee;
+  transition: background 0.15s;
+}
+
+.item-row:last-child {
+  border-bottom: none;
+}
+
+.item-row:hover {
+  background: #f0f0f0;
+}
+
+.item-row.selected {
+  background: #e8f0fe;
+  font-weight: 600;
+}
+
+.item-id {
+  color: #888;
+  font-size: 0.85rem;
+  min-width: 2rem;
+}
+
+.detail-panel {
+  margin-top: 1.5rem;
+  max-width: 480px;
+}
+
+.status {
+  color: #666;
+}
+
+.error {
+  color: #c0392b;
+}

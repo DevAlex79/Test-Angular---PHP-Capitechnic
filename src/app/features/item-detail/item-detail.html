@@ -1,0 +1,47 @@
+<div class="detail-card">
+  <h2>Détail — Item #{{ id }}</h2>
+
+  <dl>
+    <dt>Titre</dt>
+    <dd>{{ item.title }}</dd>
+
+    <dt>Description</dt>
+    <dd>{{ item.description }}</dd>
+
+    <dt>Date</dt>
+    <dd>{{ item.date }}</dd>
+
+    <dt>Historique</dt>
+    <dd>
+      @if (item.titleHistory.length === 0) {
+        <em>Aucun historique</em>
+      } @else {
+        <ul>
+          @for (title of item.titleHistory; track $index) {
+            <li>{{ title }}</li>
+          }
+        </ul>
+      }
+    </dd>
+  </dl>
+
+  <h3>Modifier le titre</h3>
+  <div class="edit-row">
+    <input
+      type="text"
+      [ngModel]="newTitle()"
+      (ngModelChange)="newTitle.set($event)"
+      placeholder="Nouveau titre"
+    />
+    <button (click)="saveTitle()" [disabled]="saving()">
+      {{ saving() ? 'Enregistrement...' : 'Enregistrer' }}
+    </button>
+  </div>
+
+  @if (errorMessage()) {
+    <p class="error">{{ errorMessage() }}</p>
+  }
+  @if (successMessage()) {
+    <p class="success">{{ successMessage() }}</p>
+  }
+</div>
